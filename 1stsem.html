@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University of Swat - Semester Papers</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            text-align: center;
+            margin: 20px 0 40px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .subjects-container {
+            width: 100%;
+            max-width: 1000px;
+            margin-bottom: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .subject-card {
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(15px);
+            animation: fadeInUp 0.6s ease forwards;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .subject-card:nth-child(1) { 
+            animation-delay: 0.1s; 
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        }
+        .subject-card:nth-child(2) { 
+            animation-delay: 0.2s; 
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+        }
+        .subject-card:nth-child(3) { 
+            animation-delay: 0.3s; 
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+        }
+        .subject-card:nth-child(4) { 
+            animation-delay: 0.4s; 
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+        }
+        .subject-card:nth-child(5) { 
+            animation-delay: 0.5s; 
+            background: linear-gradient(135deg, #fff3e0 0%, #ffecb3 100%);
+        }
+        .subject-card:nth-child(6) { 
+            animation-delay: 0.6s; 
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .subject-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .subject-card:nth-child(1) .subject-icon { color: #1976d2; }
+        .subject-card:nth-child(2) .subject-icon { color: #388e3c; }
+        .subject-card:nth-child(3) .subject-icon { color: #7b1fa2; }
+        .subject-card:nth-child(4) .subject-icon { color: #d32f2f; }
+        .subject-card:nth-child(5) .subject-icon { color: #f57c00; }
+        .subject-card:nth-child(6) .subject-icon { color: #00838f; }
+
+        .subject-info {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .subject-info h2 {
+            font-size: 1.2rem;
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .subject-code {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #4a5568;
+        }
+
+        .subject-buttons {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+            justify-content: center;
+            margin-top: 5px;
+        }
+
+        .subject-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            flex: 1;
+            max-width: 120px;
+        }
+
+        .subject-btn.mid {
+            background: #4299e1;
+            color: white;
+        }
+
+        .subject-btn.mid:hover {
+            background: #3182ce;
+            transform: translateY(-2px);
+        }
+
+        .subject-btn.final {
+            background: #f56565;
+            color: white;
+        }
+
+        .subject-btn.final:hover {
+            background: #e53e3e;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .subjects-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .subject-card {
+                padding: 20px;
+            }
+            
+            .subject-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .subject-btn {
+                max-width: 100%;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .subjects-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.6rem;
+            }
+            
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>First Semester Papers</h1>
+    </div>
+
+    <div class="subjects-container">
+        <!-- Subject 1: English -->
+        <div class="subject-card">
+            <div class="subject-icon">
+                <i class="fas fa-language"></i>
+            </div>
+            <div class="subject-info">
+                <h2>Functional English</h2>
+                <div class="subject-code">ENG-101</div>
+            </div>
+            <div class="subject-buttons">
+                <a href="#" class="subject-btn mid">
+                    <i class="fas fa-pen-fancy"></i> Mid
+                </a>
+                <a href="#" class="subject-btn final">
+                    <i class="fas fa-file-alt"></i> Final
+                </a>
+            </div>
+        </div>
+
+        <!-- Subject 2: Mathematics -->
+        <div class="subject-card">
+            <div class="subject-icon">
+                <i class="fas fa-calculator"></i>
+            </div>
+            <div class="subject-info">
+                <h2>Calculus & Analytical Geometry</h2>
+                <div class="subject-code">MATH-101</div>
+            </div>
+            <div class="subject-buttons">
+                <a href="#" class="subject-btn mid">
+                    <i class="fas fa-pen-fancy"></i> Mid
+                </a>
+                <a href="#" class="subject-btn final">
+                    <i class="fas fa-file-alt"></i> Final
+                </a>
+            </div>
+        </div>
+
+        <!-- Subject 3: Computer -->
+        <div class="subject-card">
+            <div class="subject-icon">
+                <i class="fas fa-laptop-code"></i>
+            </div>
+            <div class="subject-info">
+                <h2>Introduction to Computing</h2>
+                <div class="subject-code">CS-101</div>
+            </div>
+            <div class="subject-buttons">
+                <a href="#" class="subject-btn mid">
+                    <i class="fas fa-pen-fancy"></i> Mid
+                </a>
+                <a href="#" class="subject-btn final">
+                    <i class="fas fa-file-alt"></i> Final
+                </a>
+            </div>
+        </div>
+
+        <!-- Subject 4: Islamic Studies -->
+        <div class="subject-card">
+            <div class="subject-icon">
+                <i class="fas fa-mosque"></i>
+            </div>
+            <div class="subject-info">
+                <h2>Islamic Studies</h2>
+                <div class="subject-code">ISL-101</div>
+            </div>
+            <div class="subject-buttons">
+                <a href="#" class="subject-btn mid">
+                    <i class="fas fa-pen-fancy"></i> Mid
+                </a>
+                <a href="#" class="subject-btn final">
+                    <i class="fas fa-file-alt"></i> Final
+                </a>
+            </div>
+        </div>
+
+        <!-- Subject 5: Pakistan Studies -->
+        <div class="subject-card">
+            <div class="subject-icon">
+                <i class="fas fa-landmark"></i>
+            </div>
+            <div class="subject-info">
+                <h2>Pakistan Studies</h2>
+                <div class="subject-code">PST-101</div>
+            </div>
+            <div class="subject-buttons">
+                <a href="#" class="subject-btn mid">
+                    <i class="fas fa-pen-fancy"></i> Mid
+                </a>
+                <a href="#" class="subject-btn final">
+                    <i class="fas fa-file-alt"></i> Final
+                </a>
+            </div>
+        </div>
+
+        <!-- Subject 6: Physics -->
+        <div class="subject-card">
+            <div class="subject-icon">
+                <i class="fas fa-atom"></i>
+            </div>
+            <div class="subject-info">
+                <h2>Applied Physics</h2>
+                <div class="subject-code">PHY-101</div>
+            </div>
+            <div class="subject-buttons">
+                <a href="#" class="subject-btn mid">
+                    <i class="fas fa-pen-fancy"></i> Mid
+                </a>
+                <a href="#" class="subject-btn final">
+                    <i class="fas fa-file-alt"></i> Final
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
